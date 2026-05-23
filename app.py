@@ -305,26 +305,16 @@ with col_right:
                 label, confidence, processed_image = None, None, None
 
         if label is not None:
-            # ---- Initialize session state ----
+
+            # ---- Save to prediction history ----
             if "prediction_history" not in st.session_state:
                 st.session_state.prediction_history = []
-                
-            if "last_prediction_id" not in st.session_state:
-                st.session_state.last_prediction_id = None
-
-            # ---- Create unique prediction ID ----
-            prediction_id = f"{uploaded_file.name}_{uploaded_file.size}_{label}"
-
-            # ---- Avoid duplicate history entries ----
-            if st.session_state.last_prediction_id != prediction_id:
-                st.session_state.prediction_history.append({
-                    "Filename": uploaded_file.name,
-                    "Result": label,
-                    "Confidence (%)": f"{confidence * 100:.1f}",
-                    "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                })
-
-                st.session_state.last_prediction_id = prediction_id
+            st.session_state.prediction_history.append({
+                "Filename": uploaded_file.name,
+                "Result": label,
+                "Confidence (%)": f"{confidence * 100:.1f}",
+                "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            })
 
             # ---------------- Grad-CAM ----------------
             try:
